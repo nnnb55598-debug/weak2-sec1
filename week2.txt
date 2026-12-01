@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang= "th">
+<head><mata charset="UTF-8"<title>เพิ่มสินค้า</title><head>
+&lt;body&gt;
+&lt;h2&gt;เพิ่มสินค้าใหม่&lt;/h2&gt;
+&lt;input id=&quot;name&quot; placeholder=&quot;ชื่อสินค้า&quot;&gt;&lt;br&gt;
+&lt;input id=&quot;price&quot; type=&quot;number&quot; placeholder=&quot;ราคา&quot;&gt;&lt;br&gt;
+&lt;button onclick=&quot;save()&quot;&gt;บันทึกลงฐานข้อมูล&lt;/button&gt;
+&lt;p id=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;!-- (1) ดึงไลบรารี supabase-js จาก CDN --&gt;
+&lt;script
+src=&quot;https://cdn.jsdelivr.net/npm/@supabase/supabase-
+js@2&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+// (2) ใส่ค่าจาก Supabase (Settings &gt; API Keys)
+const SUPABASE_URL = "https://xosfxwyzirpprsyinyfa.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_fQgcVuDfHzGk50Frz-aGuQ_H7Z8TAHi";
+const db = supabase.createClient(SUPABASE_URL,
+SUPABASE_KEY);
+// (3) ฟังก์ชันบันทึกข้อมูลลงตาราง products
+async function save() {
+const msg = document.getElementById(&quot;status&quot;);
+const { error } = await db.from(&quot;products&quot;).insert({
+product_name: document.getElementById(&quot;name&quot;).value,
+price: document.getElementById(&quot;price&quot;).value
+});
+msg.textContent = error ? (ผิดพลาด:  + error.message)
+  : ;บันทึกแล้ว!;
+
+}
+  </script>
+</body>
+</html>
